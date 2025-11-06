@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zeex Smart Email Assistant — Pink Theme</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fbc2eb;
+      --bg2: #a6c1ee;
+      --card-bg: rgba(255,255,255,0.92);
+      --glass: rgba(255,255,255,0.15);
+      --accent-from: #ff8ec4;
+      --accent-to: #8ab6ff;
+      --muted: #6b7280;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(17,24,39,0.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      color:#111827;
+    }
+
+    /* main card */
+    .app {
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+      border-radius:22px;
+      padding:28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,0.18);
+    }
+
+    .header {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .logo {
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background: linear-gradient(135deg,var(--accent-from),var(--accent-to));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      color:#fff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.2);
+    }
+    p.lead{
+      margin:6px 0 0;
+      font-size:13px;
+      color:rgba(255,255,255,0.9);
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:20px;
+      margin-top:16px;
+    }
+
+    /* left form */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 6px 20px rgba(12,18,36,0.06);
+    }
+
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+      font-weight:600;
+    }
+    input[type="text"], textarea, select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(17,24,39,0.06);
+      background:white;
+      font-size:14px;
+      color:#111;
+      outline:none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    textarea{ min-height:96px; resize:vertical; }
+
+    .row {
+      display:flex;
+      gap:12px;
+    }
+    .row .col { flex:1; }
+
+    .controls {
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+      align-items:center;
+    }
+    .btn {
+      background: linear-gradient(90deg,var(--accent-from),var(--accent-to));
+      color:white;border:none;padding:12px 16px;border-radius:12px;font-weight:700;
+      cursor:pointer;flex:1;box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    }
+    .btn.secondary{ background:transparent;color:#111;border:1px solid rgba(0,0,0,0.06);flex:0; padding:10px 12px; }
+
+    /* right panel (preview & history) */
+    .side {
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .outputCard {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding:14px;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:flex-start;
+    }
+    .outputMeta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .meta-left h3{ margin:0; font-size:15px; color:#0f172a; }
+    .meta-left p{ margin:0; font-size:12px; color:var(--muted); }
+
+    .actions-row{
+      display:flex; gap:8px; align-items:center;
+    }
+    .icon-btn{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px;
+      background:linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+      border:1px solid rgba(0,0,0,0.04); cursor:pointer; font-weight:600;
+    }
+
+    .emailBox {
+      background:linear-gradient(180deg, rgba(250,250,250,1), rgba(245,245,245,1));
+      color:#0b1220;
+      border-radius:10px; padding:14px; font-family: 'Courier New', monospace;
+      white-space:pre-wrap; overflow:auto; max-height:350px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .small-note { font-size:12px; color:var(--muted); margin-top:6px; }
+
+    /* history modal style */
+    .historyPanel {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding:12px;
+      max-height:360px;
+      overflow:auto;
+      border:1px dashed rgba(0,0,0,0.05);
+    }
+    .history-item {
+      padding:10px; border-radius:10px; margin-bottom:10px; background:white; color:#071029;
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      box-shadow: 0 4px 14px rgba(2,6,23,0.04);
+    }
+    .history-item .left { flex:1; }
+    .history-item .meta { font-size:12px; color:var(--muted); margin-bottom:8px; }
+    .history-item pre { margin:0; white-space:pre-wrap; font-family: 'Courier New', monospace; font-size:13px; max-height:120px; overflow:auto; }
+
+    /* responsive */
+    @media (max-width:950px){
+      .grid{ grid-template-columns: 1fr; }
+      .side{ order:2; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Zeex Smart Email Assistant</h1>
+        <p class="lead">Human-like emails — realistic tone, auto-history, read & regenerate.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- left: form -->
+      <div class="card" aria-labelledby="formTitle">
+        <div id="formTitle" style="display:none">Email input form</div>
+
+        <div class="row">
+          <div class="col">
+            <label>Sender Name</label>
+            <input id="senderName" type="text" placeholder="e.g., Kamali V" />
+          </div>
+          <div class="col">
+            <label>Sender Role</label>
+            <input id="senderRole" type="text" placeholder="e.g., Student / Intern" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Receiver Name</label>
+            <input id="receiverName" type="text" placeholder="e.g., Prof. Anitha" />
+          </div>
+          <div class="col">
+            <label>Receiver Role</label>
+            <input id="receiverRole" type="text" placeholder="e.g., Teacher / Manager" />
+          </div>
+        </div>
+
+        <label>Purpose / Context</label>
+        <textarea id="purpose" placeholder="Describe why you're writing (e.g., couldn't submit my assignment due to illness)"></textarea>
+
+        <label>Tone</label>
+        <select id="tone">
+          <option value="apologetic">Apologetic</option>
+          <option value="formal">Formal</option>
+          <option value="friendly">Friendly</option>
+          <option value="persuasive">Persuasive</option>
+          <option value="informal">Informal</option>
+        </select>
+
+        <div class="controls" style="margin-top:14px;">
+          <button class="btn" id="generateBtn">Generate Email</button>
+          <button class="btn secondary" id="viewHistoryBtn">View History</button>
+        </div>
+
+        <p class="small-note">Tip: leave Sender/Receiver roles blank if you want simpler wording. Every generated email is automatically saved to history.</p>
+      </div>
+
+      <!-- right: preview + actions + history -->
+      <div class="side">
+        <div class="outputCard" role="region" aria-live="polite">
+          <div class="outputMeta">
+            <div class="meta-left">
+              <h3 id="previewTitle">Generated Email</h3>
+              <p id="previewSubtitle">Ready to generate — fill the form and click Generate</p>
+            </div>
+
+            <div class="actions-row">
+              <button class="icon-btn" id="readBtn" title="Read aloud (text-to-speech)">🔊 Read</button>
+              <button class="icon-btn" id="copyBtn" title="Copy to clipboard">📋 Copy</button>
+              <button class="icon-btn" id="regenBtn" title="Regenerate alternate version">🔁 Regenerate</button>
+            </div>
+          </div>
+
+          <div class="emailBox" id="emailOutput">Your AI-like email will appear here...</div>
+          <div class="small-note" id="autoSaveNote">No saves needed — every generated email is automatically saved to history.</div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px 0">History</h4>
+          <div class="historyPanel" id="historyPanel">
+            <p style="color:var(--muted); margin:0">No emails generated yet — generated emails will appear here automatically.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data & templates ---
+    // For each tone, we provide two variants (so regenerate toggles)
+    const templates = {
+      apologetic: [
+        (ctx) => `Subject: Apology for ${ctx.purpose}\n\nDear ${ctx.receiverName || ctx.receiverRole || 'Sir/Madam'},\n\nI am writing to apologize for ${ctx.purpose}. I regret any inconvenience this may have caused and would like to explain briefly: ${ctx.purpose}. I take full responsibility and will ensure this does not happen again. Thank you for your understanding and patience.\n\nSincerely,\n${ctx.senderName || 'Your Name'}\n${ctx.senderRole ? ctx.senderRole : ''}`,
+
+        (ctx) => `Subject: Sorry for ${ctx.purpose}\n\nHello ${ctx.receiverName || ctx.receiverRole || 'Sir/Madam'},\n\nI want to express my sincere apologies for ${ctx.purpose}. It was unintentional, and I truly regret any trouble caused. If possible, I would appreciate an opportunity to make up for this. Please let me know how I can rectify the situation.\n\nWarm regards,\n${ctx.senderName || 'Your Name'}${ctx.senderRole ? '\n' + ctx.senderRole : ''}`
+      ],
+
+      formal: [
+        (ctx) => `Subject: Regarding ${ctx.purpose}\n\nDear ${ctx.receiverName || ctx.receiverRole || 'Sir/Madam'},\n\nI hope you are well. I am writing to bring to your attention ${ctx.purpose}. Please let me know if any further information is required; I would be glad to provide it. Thank you for your consideration.\n\nBest regards,\n${ctx.senderName || 'Your Name'}${ctx.senderRole ? '\n' + ctx.senderRole : ''}`,
+
+        (ctx) => `Subject: ${ctx.purpose}\n\nTo ${ctx.receiverName || ctx.receiverRole || 'whom it may concern'},\n\nThis is to inform you about ${ctx.purpose}. I would appreciate any guidance or next steps you can share. Thank you for your time and assistance.\n\nYours faithfully,\n${ctx.senderName || 'Your Name'}${ctx.senderRole ? '\n' + ctx.senderRole : ''}`
+      ],
+
+      friendly: [
+        (ctx) => `Hey ${ctx.receiverName || 'there'},\n\nHope you're doing well! I wanted to share that ${ctx.purpose}. Sorry about that — I hope it's not a big problem. Let me know if there's anything I can do to help fix it.\n\nCheers,\n${ctx.senderName || 'Kamali'}`,
+
+        (ctx) => `Hi ${ctx.receiverName || ''},\n\nJust a quick note — ${ctx.purpose}. I feel bad about it and hope we can sort it out. Thanks for understanding!\n\nBest,\n${ctx.senderName || 'Kamali'}`
+      ],
+
+      persuasive: [
+        (ctx) => `Subject: Request regarding ${ctx.purpose}\n\nDear ${ctx.receiverName || ctx.receiverRole || 'Sir/Madam'},\n\nI hope this finds you well. I am reaching out about ${ctx.purpose}. I truly believe addressing this would bring a positive outcome because it will help ${ctx.purpose}. I would appreciate the opportunity to discuss this further.\n\nKind regards,\n${ctx.senderName || 'Your Name'}`,
+
+        (ctx) => `Subject: Proposal for ${ctx.purpose}\n\nHello ${ctx.receiverName || ctx.receiverRole || 'Team'},\n\nI would like to propose the following regarding ${ctx.purpose}. With your support, we can achieve a better result. Please let me know a good time to talk.\n\nSincerely,\n${ctx.senderName || 'Your Name'}`
+      ],
+
+      informal: [
+        (ctx) => `Hi ${ctx.receiverName || ''},\n\nQuick note — ${ctx.purpose}. Sorry for the hassle. I'll make sure it won't happen again.\n\nThanks,\n${ctx.senderName || ''}`,
+
+        (ctx) => `Hey ${ctx.receiverName || 'friend'},\n\nAbout ${ctx.purpose} — my bad. I appreciate your patience and will sort it out asap.\n\nCheers,\n${ctx.senderName || ''}`
+      ]
+    };
+
+    // --- Helper utilities ---
+    function getContext() {
+      return {
+        senderName: document.getElementById('senderName').value.trim(),
+        senderRole: document.getElementById('senderRole').value.trim(),
+        receiverName: document.getElementById('receiverName').value.trim(),
+        receiverRole: document.getElementById('receiverRole').value.trim(),
+        purpose: document.getElementById('purpose').value.trim(),
+        tone: document.getElementById('tone').value
+      };
+    }
+
+    function saveToHistory(item) {
+      const key = 'zeex_email_history_v1';
+      const history = JSON.parse(localStorage.getItem(key) || '[]');
+      history.unshift(item); // newest first
+      // keep last 30
+      localStorage.setItem(key, JSON.stringify(history.slice(0,30)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const key = 'zeex_email_history_v1';
+      const panel = document.getElementById('historyPanel');
+      const history = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!history.length) {
+        panel.innerHTML = '<p style="color:var(--muted); margin:0">No emails generated yet — generated emails will appear here automatically.</p>';
+        return;
+      }
+      panel.innerHTML = '';
+      history.forEach((h, idx) => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        const left = document.createElement('div'); left.className = 'left';
+        left.innerHTML = `<div class="meta"><strong>${h.meta.subject || 'Generated Email'}</strong> • ${h.meta.tone} • ${new Date(h.meta.date).toLocaleString()}</div><pre>${h.text.substring(0,800)}</pre>`;
+        const right = document.createElement('div');
+        right.style.display='flex'; right.style.flexDirection='column'; right.style.gap='8px';
+        const openBtn = document.createElement('button'); openBtn.className='icon-btn'; openBtn.textContent='Open';
+        openBtn.onclick = ()=> { setOutput(h.text, h.meta); };
+        const copyBtn = document.createElement('button'); copyBtn.className='icon-btn'; copyBtn.textContent='Copy';
+        copyBtn.onclick = ()=> { navigator.clipboard.writeText(h.text); alert('Copied'); };
+        right.appendChild(openBtn); right.appendChild(copyBtn);
+        item.appendChild(left); item.appendChild(right);
+        panel.appendChild(item);
+      });
+    }
+
+    function setOutput(text, meta = null) {
+      document.getElementById('emailOutput').textContent = text;
+      document.getElementById('previewTitle').textContent = meta?.subject ? meta.subject : 'Generated Email';
+      document.getElementById('previewSubtitle').textContent = meta ? `${meta.tone} • ${new Date(meta.date).toLocaleString()}` : 'Generated';
+    }
+
+    // generate & alternate handling
+    let lastGenerated = { tone: null, index: 0, text: '' };
+
+    function generateEmailVariant(toggle=false) {
+      const ctx = getContext();
+      if (!ctx.purpose) {
+        alert('Please enter the purpose / context so the email can be generated.');
+        return;
+      }
+      const tone = ctx.tone || 'formal';
+      const list = templates[tone] || templates['formal'];
+      // if toggle and same tone, flip index, else reset
+      if (!toggle || lastGenerated.tone !== tone) {
+        lastGenerated.index = 0;
+      } else {
+        lastGenerated.index = (lastGenerated.index + 1) % list.length;
+      }
+      lastGenerated.tone = tone;
+
+      // render
+      const emailText = list[lastGenerated.index](ctx);
+      lastGenerated.text = emailText;
+
+      // auto-save to history (meta)
+      const meta = { tone: tone, subject: (emailText.split('\n')[0] || '').replace(/^Subject:\s*/i,''), date: Date.now() };
+      saveToHistory({ text: emailText, meta });
+
+      setOutput(emailText, meta);
+    }
+
+    // text-to-speech
+    function readAloud() {
+      const text = document.getElementById('emailOutput').textContent;
+      if (!text) { alert('Generate an email first.'); return; }
+      if (!('speechSynthesis' in window)) { alert('Speech synthesis not supported in this browser.'); return; }
+      window.speechSynthesis.cancel();
+      const uttr = new SpeechSynthesisUtterance(text);
+      uttr.lang = 'en-US';
+      uttr.rate = 0.95;
+      window.speechSynthesis.speak(uttr);
+    }
+
+    // copy
+    function copyOutputToClipboard() {
+      const text = document.getElementById('emailOutput').textContent;
+      if (!text) { alert('Nothing to copy.'); return; }
+      navigator.clipboard.writeText(text).then(()=>alert('Copied to clipboard!'));
+    }
+
+    // regenerate
+    function regenerate() { generateEmailVariant(true); }
+
+    // wire up buttons
+    document.getElementById('generateBtn').addEventListener('click', ()=> generateEmailVariant(false));
+    document.getElementById('regenBtn').addEventListener('click', regenerate);
+    document.getElementById('readBtn').addEventListener('click', readAloud);
+    document.getElementById('copyBtn').addEventListener('click', copyOutputToClipboard);
+    document.getElementById('viewHistoryBtn').addEventListener('click', ()=> {
+      const panel = document.getElementById('historyPanel');
+      panel.scrollIntoView({behavior:'smooth'}); renderHistory();
+    });
+
+    // initial render
+    renderHistory();
+
+    // auto-load last item if exists
+    (function loadLast() {
+      const key = 'zeex_email_history_v1';
+      const history = JSON.parse(localStorage.getItem(key) || '[]');
+      if (history.length) {
+        setOutput(history[0].text, history[0].meta);
+      }
+    })();
+
+    // keyboard: Ctrl+Enter to generate
+    document.addEventListener('keydown', (e)=> {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        generateEmailVariant(false);
+      }
+    });
+    const sidebar = document.getElementById('historySidebar');
+  document.getElementById('toggleHistory').onclick = () => {
+    sidebar.classList.add('open');
+    renderHistory();
+  };
+  document.getElementById('closeHistory').onclick = () => {
+    sidebar.classList.remove('open');
+  };
+  </script>
+</body>
+</html>
